@@ -1,19 +1,19 @@
 {
-    "name": "Unblocked Games 76",
-    "short_name": "UnblockedGames76",
-    "icons": [
-        {
-            "src": "/assets/favicons/android-chrome-192x192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "/assets/favicons/android-chrome-512x512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        }
-    ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
-    "display": "standalone"
+  "name": "Roblox Games Unblocked",
+  "short_name": "Roblox Games",
+  "icons": [
+    {
+      "src": "/assets/favicons/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicons/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#FFF6DE",
+  "background_color": "#FFF6DE",
+  "display": "standalone"
 }

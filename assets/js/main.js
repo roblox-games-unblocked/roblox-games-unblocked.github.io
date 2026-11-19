@@ -1,37 +1,67 @@
 // assets/js/main.js
 
-(function() {
+document.addEventListener('DOMContentLoaded', () => {
     // Mobile Menu Toggle
     const menuToggle = document.getElementById('menu-toggle');
     const mainNav = document.getElementById('main-nav');
 
-    if (!menuToggle || !mainNav) return;
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            
+            // Toggle icons (optional, if using SVG or similar)
+            if (mainNav.classList.contains('active')) {
+                menuToggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+            } else {
+                menuToggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+            }
+        });
+    }
 
-    menuToggle.addEventListener('click', function() {
-        mainNav.classList.toggle('active');
-    });
-
-    // Mobile Dropdown Toggle Logic
-    document.querySelectorAll('.main-nav .dropdown > a').forEach(function(toggleLink) {
-        toggleLink.addEventListener('click', function(event) {
-            // Only apply this logic in mobile view (when the toggle button is visible)
-            if (window.getComputedStyle(menuToggle).display !== 'none') {
-                event.preventDefault(); // Prevent the link from being followed on mobile
-                
-                let submenu = this.nextElementSibling; // The .dropdown-content div
-
-                if (submenu.classList.contains('submenu-active')) {
-                    // If it's already open, close it
-                    submenu.classList.remove('submenu-active');
-                } else {
-                    // If it's closed, first close any other open submenus in the nav
-                    mainNav.querySelectorAll('.submenu-active').forEach(function(openSubmenu) {
-                        openSubmenu.classList.remove('submenu-active');
-                    });
-                    // Then, open the one that was clicked
-                    submenu.classList.add('submenu-active');
-                }
+    // Dropdown Handling for Mobile
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+        const link = dropdown.querySelector('a');
+        link.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                dropdown.querySelector('.dropdown-content').style.display = 
+                    dropdown.querySelector('.dropdown-content').style.display === 'block' ? 'none' : 'block';
             }
         });
     });
-})();
+
+    // Social Sharing Functions
+    window.shareOnFacebook = function(url) {
+        const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+        window.open(shareUrl, 'facebook-share-dialog', 'width=626,height=436');
+        return false;
+    };
+
+    window.shareOnTwitter = function(url, text) {
+        const shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+        window.open(shareUrl, 'twitter-share-dialog', 'width=626,height=436');
+        return false;
+    };
+
+    // Panic Button (Escape Key)
+    const PANIC_URL = 'https://www.google.com/search?q=historical+events+of+the+18th+century';
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            window.location.href = PANIC_URL;
+        }
+    });
+
+    // Smooth Scroll for Internal Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});

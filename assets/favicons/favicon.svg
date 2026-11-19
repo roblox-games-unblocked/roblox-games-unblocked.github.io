@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="ctrl-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <filter id="drop-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect width="512" height="512" rx="120" fill="url(#bg-grad)" />
+
+  <!-- Controller Shape with Drop Shadow -->
+  <g filter="url(#drop-shadow)">
+    <!-- Controller Bumpers / Shoulders -->
+    <rect x="140" y="145" width="90" height="40" rx="16" fill="#E2E8F0" />
+    <rect x="282" y="145" width="90" height="40" rx="16" fill="#E2E8F0" />
+
+    <!-- Main Controller Body -->
+    <path d="M 160 175 C 130 175 100 195 90 235 L 68 335 C 58 375 88 415 128 410 C 158 405 180 370 200 335 L 222 315 C 242 305 270 305 290 315 L 312 335 C 332 370 354 405 384 410 C 424 415 454 375 444 335 L 422 235 C 412 195 382 175 352 175 Z" fill="url(#ctrl-body)" />
+
+    <!-- D-Pad (Left Directional Cross) -->
+    <rect x="144" y="230" width="24" height="64" rx="8" fill="#4F46E5" />
+    <rect x="124" y="250" width="64" height="24" rx="8" fill="#4F46E5" />
+    <circle cx="156" cy="262" r="4.5" fill="#312E81" />
+
+    <!-- Action Buttons (Right Diamond) -->
+    <!-- Top (Rose) -->
+    <circle cx="356" cy="238" r="12" fill="#F43F5E" />
+    <!-- Right (Emerald) -->
+    <circle cx="384" cy="264" r="12" fill="#10B981" />
+    <!-- Left (Blue) -->
+    <circle cx="328" cy="264" r="12" fill="#3B82F6" />
+    <!-- Bottom (Amber) -->
+    <circle cx="356" cy="290" r="12" fill="#F59E0B" />
+
+    <!-- Thumbsticks / Joysticks -->
+    <circle cx="212" cy="298" r="22" fill="#CBD5E1" stroke="#94A3B8" stroke-width="4" />
+    <circle cx="212" cy="298" r="12" fill="#64748B" />
+
+    <circle cx="300" cy="298" r="22" fill="#CBD5E1" stroke="#94A3B8" stroke-width="4" />
+    <circle cx="300" cy="298" r="12" fill="#64748B" />
+
+    <!-- Center Select / Start Buttons -->
+    <rect x="236" y="232" width="16" height="7" rx="3.5" fill="#94A3B8" />
+    <rect x="260" y="232" width="16" height="7" rx="3.5" fill="#94A3B8" />
+  </g>
+</svg>
