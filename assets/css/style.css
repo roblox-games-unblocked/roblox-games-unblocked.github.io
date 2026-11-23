@@ -1523,7 +1523,8 @@ main {
     margin-bottom: 3rem;
 }
 
-.footer-brand h2 {
+.footer-brand h2,
+.footer-brand .footer-brand-title {
     color: var(--primary);
     font-size: 1.5rem;
     font-weight: 800;
@@ -1537,7 +1538,8 @@ main {
 }
 
 .footer-links h3,
-.footer-links h4 {
+.footer-links h4,
+.footer-links .footer-title {
     margin-bottom: 1.25rem;
     font-size: 1.05rem;
     font-weight: 700;
@@ -1765,12 +1767,163 @@ main {
 }
 
 @media (max-width: 768px) {
+    .main-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-inner {
+        position: static;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-main);
+        cursor: pointer;
+        padding: 0;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle:focus-visible {
+        background-color: rgba(139, 223, 221, 0.25);
+        border-color: var(--primary);
+    }
+
     .main-nav {
         display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: var(--bg-card);
+        border-bottom: 2px solid var(--border);
+        box-shadow: 0 16px 32px rgba(44, 34, 30, 0.12);
+        padding: 1.25rem 1.5rem 1.75rem;
+        max-height: calc(100vh - 72px);
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 999;
     }
-    
-    .menu-toggle {
+
+    .main-nav.active {
         display: block;
+        animation: mobileNavSlideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes mobileNavSlideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .main-nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .main-nav li {
+        width: 100%;
+    }
+
+    .main-nav a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--text-main);
+        border-radius: var(--radius-sm);
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .main-nav a:hover {
+        background-color: rgba(139, 223, 221, 0.25);
+        color: var(--text-main);
+    }
+
+    .main-nav a.active {
+        background-color: var(--accent);
+        color: var(--accent-dark);
+        font-weight: 700;
+    }
+
+    /* Mobile Categories Dropdown */
+    .dropdown {
+        width: 100%;
+        position: relative;
+    }
+
+    .dropdown > a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .dropdown-content {
+        position: static;
+        width: 100%;
+        min-width: unset;
+        box-shadow: none;
+        border: none;
+        border-left: 3px solid var(--primary);
+        background-color: rgba(255, 246, 222, 0.5);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        padding: 0.5rem 0.5rem 0.5rem 0.85rem;
+        margin: 0.35rem 0 0.5rem 0.5rem;
+        display: none;
+    }
+
+    .dropdown.active .dropdown-content,
+    .dropdown.open .dropdown-content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .dropdown-content a {
+        padding: 0.65rem 0.85rem;
+        font-size: 0.975rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        border-radius: var(--radius-sm);
+    }
+
+    .dropdown-content a:hover {
+        background-color: rgba(139, 223, 221, 0.3);
+        color: var(--text-main);
+    }
+
+    .dropdown-content a.active {
+        background-color: var(--accent);
+        color: var(--accent-dark);
+        font-weight: 700;
     }
 
     .hero h1 {
@@ -1842,7 +1995,8 @@ main {
     z-index: 100000;
 }
 
-.interstitial-content h3 {
+.interstitial-content h3,
+.interstitial-content .interstitial-title {
     color: var(--text-main);
     font-size: 1.35rem;
     font-weight: 800;
